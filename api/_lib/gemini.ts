@@ -13,7 +13,8 @@ const MAX_OUTPUT_TOKENS = 300;
 /** One generateContent call. The key is read here and nowhere else. */
 export async function callGemini(system: string, user: string): Promise<{ text: string; model: string }> {
   const key = process.env.GEMINI_API_KEY;
-  const model = process.env.GEMINI_MODEL;
+  // Accept the id as AI Studio shows it, with or without the "models/" prefix.
+  const model = process.env.GEMINI_MODEL?.trim().replace(/^models\//, '');
   if (!key || !model) throw new GeminiError(502, 'Server is not configured');
 
   const generationConfig: Record<string, unknown> = { maxOutputTokens: MAX_OUTPUT_TOKENS, temperature: 0.2 };

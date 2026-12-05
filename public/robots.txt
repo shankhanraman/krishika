@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://krishika.vercel.app/sitemap.xml
+Sitemap: https://krishika-eta.vercel.app/sitemap.xml

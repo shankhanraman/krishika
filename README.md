@@ -2,7 +2,7 @@
 
 A voice-first, offline-capable crop doctor for Bihar farmers. Speak in Hindi, type in English or Hinglish, or tap your crop and what you see. Krishika answers from a sourced pest and disease knowledge base that lives on the phone, so it still works in airplane mode.
 
-Live: https://krishika.vercel.app/ (replace with your Vercel URL)
+Live: https://krishika-eta.vercel.app/
 
 ## Why offline and voice
 
@@ -71,7 +71,7 @@ On Windows, run the tests from a path with an upper-case drive letter (`C:\...`)
 
 Deploy: push to GitHub, import the repo in Vercel (it detects Vite), then set `GEMINI_API_KEY` and `GEMINI_MODEL` under Project Settings, Environment Variables. The key is read only in `api/_lib/gemini.ts`.
 
-After the first deploy, replace `krishika.vercel.app` with your real URL in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
+If the Vercel URL changes, update it in `index.html`, `public/robots.txt` and `public/sitemap.xml`.
 
 ## Offline test
 
