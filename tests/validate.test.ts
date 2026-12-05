@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { validate } from '../api/_lib/validate';
 import handler from '../api/ask';
+import { geminiConfig } from '../api/_lib/gemini';
 import type { Res } from '../api/_lib/errors';
 
 const known = new Set(['paddy_bph_01', 'wheat_yellowrust_01', 'maize_faw_01', 'paddy_blast_01']);
@@ -73,5 +74,16 @@ describe('rate limit', () => {
     }
     expect(statuses.slice(0, 10).every((s) => s === 400)).toBe(true);
     expect(statuses[10]).toBe(429);
+  });
+});
+
+describe('geminiConfig', () => {
+  it('uses thinkingLevel for 3.x and thinkingBudget only for 2.5', () => {
+    expect(geminiConfig('gemini-3.6-flash')).toEqual({
+      maxOutputTokens: 300,
+      thinkingConfig: { thinkingLevel: 'minimal' },
+    });
+    expect(geminiConfig('gemini-2.5-flash-lite').thinkingConfig).toEqual({ thinkingBudget: 0 });
+    expect(geminiConfig('gemini-2.0-flash').thinkingConfig).toBeUndefined();
   });
 });
