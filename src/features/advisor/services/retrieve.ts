@@ -79,6 +79,8 @@ export function decide(text: string): Decision {
   const crop = CROPS.find((c) => q.has(c));
   const hits = retrieve({ text, via: 'text' });
   const [top, second] = hits;
+  // Safety first: any keyword match on the poisoning card shows it at once, never "Which crop?".
+  if (top?.card.symptom_id === 'poisoning' && top.score >= SCORE_KEYWORD_HIT) return { kind: 'answer', hits: [top] };
   if (top && top.score >= MIN_SCORE) {
     if (!crop && second && second.score === top.score && second.card.crop !== top.card.crop)
       return { kind: 'ask_crop' };

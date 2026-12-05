@@ -91,15 +91,19 @@
       /* Critical CSS for the static section, so it renders before the app's stylesheet. */
       body {
         margin: 0;
-        background: #f3f6f1;
-        color: #16241b;
-        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro', system-ui, sans-serif;
+        background: #fafaf7;
+        color: #14201a;
+        font-family:
+          'Inter Tight',
+          -apple-system,
+          BlinkMacSystemFont,
+          system-ui,
+          sans-serif;
       }
       .about {
         max-width: 480px;
         margin: 0 auto;
-        padding: 24px 20px 40px;
-        border-top: 1px solid #74857a;
+        padding: 32px 20px 40px;
         line-height: 1.5;
       }
       .visually-hidden {
@@ -111,45 +115,128 @@
         white-space: nowrap;
       }
       .about #about-title {
-        font-size: 1.25rem;
-        line-height: 1.5625rem;
-        margin: 0 0 8px;
+        font-family:
+          'Space Grotesk',
+          -apple-system,
+          system-ui,
+          sans-serif;
+        font-size: 2.125rem;
+        line-height: 1.05;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        text-transform: none;
+        color: inherit;
+        margin: 0 0 12px;
+        padding-top: 24px;
+        border-top: 1px solid #e3e6df;
       }
       .about h2 {
-        font-size: 1.0625rem;
-        margin: 20px 0 6px;
+        font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+        font-size: 0.75rem;
+        font-weight: 400;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #566058;
+        margin: 32px 0 8px;
       }
       .about p,
       .about li,
       .about dd {
         font-size: 0.9375rem;
-        color: #4e5d54;
+        color: #566058;
+      }
+      .about ul {
+        padding-left: 20px;
       }
       .about dt {
-        font-weight: 600;
-        margin-top: 10px;
+        font-family:
+          'Space Grotesk',
+          -apple-system,
+          system-ui,
+          sans-serif;
+        font-size: 1.125rem;
+        font-weight: 500;
+        padding-top: 14px;
+        margin-top: 14px;
+        border-top: 1px solid #e3e6df;
       }
       .about dd {
-        margin: 2px 0 0;
+        margin: 4px 0 0;
       }
       .about a {
-        color: #16241b;
+        color: #14201a;
+      }
+      /* Dark helpline block */
+      .helpline {
+        width: calc(100% - 40px);
+        max-width: 440px;
+        margin: 0 auto 32px;
+        padding: 24px;
+        box-sizing: border-box;
+        border-radius: 20px;
+        background: #14201a;
+        color: #fff;
+      }
+      .helpline .eyebrow {
+        font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #c6f24e;
+        margin: 0;
+      }
+      .helpline .number {
+        display: block;
+        margin: 6px 0 10px;
+        font-family:
+          'Space Grotesk',
+          -apple-system,
+          system-ui,
+          sans-serif;
+        font-size: 2.5rem;
+        line-height: 1.05;
+        font-weight: 500;
+        letter-spacing: -0.03em;
+        color: #fff;
+        text-decoration: none;
+      }
+      .helpline p,
+      .helpline a {
+        color: #fff;
+      }
+      .helpline .fine {
+        margin: 16px 0 0;
+        font-size: 0.8125rem;
+        color: #b9c4bb;
+      }
+      @media (min-width: 900px) {
+        .about {
+          max-width: 720px;
+        }
+        .helpline {
+          max-width: 680px;
+        }
       }
       @media (prefers-color-scheme: dark) {
         body {
-          background: #0f1612;
-          color: #eaf2ec;
+          background: #0e1511;
+          color: #f3f6ef;
         }
-        .about {
-          border-color: #7d8f84;
+        .about #about-title,
+        .about dt {
+          border-color: #26332b;
         }
         .about p,
         .about li,
-        .about dd {
-          color: #a9b8ae;
+        .about dd,
+        .about h2 {
+          color: #a7b2a9;
         }
         .about a {
-          color: #eaf2ec;
+          color: #f3f6ef;
+        }
+        .helpline {
+          background: #18221c;
         }
       }
     </style>
@@ -197,11 +284,13 @@
         </dl>
       </section>
     </main>
-    <footer class="about">
-      <p>
-        Free to use. Kisan Call Centre: <a href="tel:18001801551">1800-180-1551</a>. Bharat-VISTAAR:
-        <a href="tel:155261">155261</a>. Advice is paraphrased from PPQS, ICAR-NRC Litchi and ICAR sources and is not
-        yet checked by an expert.
+    <footer class="helpline">
+      <p class="eyebrow">Kisan Call Centre</p>
+      <a class="number" href="tel:18001801551">1800-180-1551</a>
+      <p>Need a person? Call before any spray. Bharat-VISTAAR: <a href="tel:155261">155261</a>.</p>
+      <p class="fine">
+        Free to use. Advice is paraphrased from PPQS, ICAR-NRC Litchi and ICAR sources and is not yet checked by an
+        expert.
       </p>
     </footer>
     <script type="module" src="/src/main.tsx"></script>

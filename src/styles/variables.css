@@ -1,23 +1,32 @@
 :root {
-  --bg: #f3f6f1; /* screen ground */
+  --bg: #fafaf7; /* screen ground */
   --surface: #ffffff; /* cards, inputs, tiles */
-  --ink: #16241b; /* text, icons, selected segment */
-  --ink2: #4e5d54; /* secondary text */
-  --line: #74857a; /* control borders */
-  --accent: #1f7a3f; /* primary action fill */
+  --ink: #14201a; /* text, icons, selected segment */
+  --ink2: #566058; /* secondary text */
+  --line: #7c867d; /* control borders */
+  --hair: #e3e6df; /* dividers */
+  --dark: #14201a; /* nav bar, Speak button, crop cards: dark in both themes */
+  --on-dark: #ffffff;
+  --lime: #c6f24e; /* highlight on dark surfaces */
+  --accent: #14201a; /* primary action fill */
   --on-accent: #ffffff; /* content on the primary action */
-  --note: #e8ede9; /* banners and notices */
-  --font: -apple-system, BlinkMacSystemFont, 'SF Pro', system-ui, sans-serif;
+  --note: #eef1ea; /* banners and notices */
+  /* No web fonts (PRD): these use the design's faces if installed, else the system ones. */
+  --font: 'Inter Tight', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0f1612;
-    --surface: #1b2620;
-    --ink: #eaf2ec;
-    --ink2: #a9b8ae;
-    --line: #7d8f84;
-    --accent: #1f7a3f;
-    --on-accent: #ffffff;
-    --note: #24322a;
+    --bg: #0e1511;
+    --surface: #18221c;
+    --ink: #f3f6ef;
+    --ink2: #a7b2a9;
+    --line: #7c867d;
+    --hair: #26332b;
+    --dark: #24332a; /* lifted so dark buttons and cards stand off the ground */
+    --accent: #c6f24e;
+    --on-accent: #14201a;
+    --note: #1f2b24;
   }
 }

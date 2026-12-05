@@ -118,9 +118,10 @@ export function useAdvisor({ mode, lang, markOffline }: { mode: Mode; lang: Lang
       setCrop(c);
       go('symptoms');
     },
-    pickSymptom: (symptomId: string) => {
-      const card = lookup(crop, symptomId);
-      if (card) showAnswer({ text: '', via: 'picker', crop, symptomId }, [{ card, score: 0 }]);
+    /** `c` overrides the picked crop, e.g. 'general' for the "Any crop" chips. */
+    pickSymptom: (symptomId: string, c = crop) => {
+      const card = lookup(c, symptomId);
+      if (card) showAnswer({ text: '', via: 'picker', crop: c, symptomId }, [{ card, score: 0 }]);
     },
     replay: () => {
       if (shown) {

@@ -11,6 +11,13 @@ import { useOnlineStatus } from '../../hooks/useOnlineStatus';
 import type { Lang } from '../../types';
 import styles from './Home.module.css';
 
+// "Any crop" chips open the general cards directly, like the symptom picker.
+const ANY_CROP = [
+  ['yellow_leaves', 'Yellow leaves'],
+  ['wilting', 'Wilting plants'],
+  ['poisoning', 'Pesticide poisoning'],
+] as const;
+
 const LANG_OPTIONS: { value: Lang; label: string }[] = [
   { value: 'en', label: 'English' },
   { value: 'hinglish', label: 'Hinglish' },
@@ -66,7 +73,7 @@ export function Home() {
         type="text"
         maxLength={300}
         autoComplete="off"
-        placeholder="Type in English or Hinglish"
+        placeholder="or type in English or Hinglish"
         value={text}
         onChange={(e) => setText(e.target.value)}
       />
@@ -82,14 +89,24 @@ export function Home() {
           strokeLinecap="round"
           strokeLinejoin="round"
         >
-          <path d="M5 12h14" />
-          <path d="M13 6l6 6-6 6" />
+          <path d="M7 17L17 7" />
+          <path d="M9 7h8v8" />
         </svg>
       </button>
     </form>
   );
 
   const picker = <CropPicker onPick={a.pickCrop} />;
+  const anyCrop = (
+    <div className={styles.chips}>
+      <span className="mono">Any crop</span>
+      {ANY_CROP.map(([id, label]) => (
+        <button key={id} type="button" className={styles.chip} onClick={() => a.pickSymptom(id, 'general')}>
+          {label}
+        </button>
+      ))}
+    </div>
+  );
   const notice = a.notice && (
     <p className={`${styles.notice} t-headline`} role="alert">
       {a.notice}
@@ -155,22 +172,27 @@ export function Home() {
         mode === 'online' ? (
           <>
             <Header mode={mode} />
-            {langControl}
             {notice}
             <div className={styles.hero}>
-              <Mascot state="idle" size={96} label="Krishika, the crop helper" />
-              <h2 className="t-title3">What is wrong with your crop?</h2>
-              <p className="t-subhead muted">Apni fasal ki samasya batayein</p>
+              <Mascot state="idle" size={168} label="Krishika, the crop helper" />
+              <span className="mono">Offline voice crop doctor</span>
+              <h2 className={styles.headline}>What is wrong with your crop?</h2>
+              <p className={styles.sub}>Apni fasal ki samasya batayein.</p>
             </div>
-            {canSpeak && <MicButton kind="speak" onClick={a.startListening} />}
-            {textBox}
+            <div className={styles.ask}>
+              {canSpeak && <MicButton kind="speak" onClick={a.startListening} />}
+              {canSpeak && (
+                <p className={`mono ${styles.caption}`}>Hindi, Hinglish or English · voice needs internet</p>
+              )}
+              {textBox}
+              {langControl}
+            </div>
             {picker}
-            <Footer />
+            {anyCrop}
           </>
         ) : (
           <>
             <Header mode={mode} />
-            {langControl}
             <div className={styles.banner}>
               <Mascot state="offline" size={64} />
               <div>
@@ -180,15 +202,16 @@ export function Home() {
             </div>
             {notice}
             {picker}
+            {anyCrop}
             {textBox}
             {canSpeak && <DisabledMic />}
-            <Footer />
+            {langControl}
           </>
         );
   }
 
   return (
-    <div className={styles.screen} ref={screen}>
+    <div className={`${styles.screen} ${a.view === 'home' ? styles.wide : ''}`} ref={screen}>
       {/* Mounted once, so only mode changes are announced. */}
       <p className="visually-hidden" aria-live="polite">
         {mode === 'online' ? 'Online' : 'Offline. Typing and crop picking still work.'}

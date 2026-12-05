@@ -23,8 +23,8 @@ a {
   color: var(--ink);
 }
 :focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
+  outline: 3px solid #7da800;
+  outline-offset: 3px;
 }
 /* Headings get focus on each view change for screen readers; no ring for that. */
 h2[tabindex='-1']:focus {
@@ -80,6 +80,13 @@ input::placeholder {
 }
 .regular {
   font-weight: 400;
+}
+.mono {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink2);
 }
 .muted {
   color: var(--ink2);

@@ -1,0 +1,79 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--hair);
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.card {
+  border: 0;
+  padding: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--dark);
+  color: var(--on-dark);
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+.art {
+  position: relative;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.art > span:last-child {
+  width: 64px;
+  height: 64px;
+}
+.num {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+.label {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+}
+.name {
+  font-family: var(--display);
+  font-size: 1.125rem;
+  font-weight: 500;
+}
+.local {
+  font-size: 0.8125rem;
+  color: #b9c4bb;
+}
+/* Desktop: one row of frames with staggered heights. */
+@media (min-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(6, 1fr);
+    align-items: end;
+    gap: 16px;
+  }
+  .art {
+    height: 190px;
+  }
+  .card:nth-child(2) .art,
+  .card:nth-child(5) .art {
+    height: 250px;
+  }
+  .card:nth-child(3) .art,
+  .card:nth-child(4) .art {
+    height: 310px;
+  }
+}

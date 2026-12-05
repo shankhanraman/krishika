@@ -19,19 +19,23 @@ const MicIcon = ({ size = 40, slash = false }: { size?: number; slash?: boolean 
   </svg>
 );
 
-/** 96 px round primary button: "Speak" (mic) or "Stop" (square). */
+/** "Speak": full-width dark pill with a lime mic. "Stop": 96 px round button. */
 export function MicButton({ kind, onClick }: { kind: 'speak' | 'stop'; onClick: () => void }) {
+  if (kind === 'speak')
+    return (
+      <button type="button" className={styles.speak} onClick={onClick}>
+        <span className={styles.speakDot}>
+          <MicIcon size={26} />
+        </span>
+        Speak
+      </button>
+    );
   return (
     <div className={styles.micWrap}>
-      <button
-        type="button"
-        className={styles.mic}
-        onClick={onClick}
-        aria-label={kind === 'speak' ? 'Speak your question' : 'Stop listening'}
-      >
-        {kind === 'speak' ? <MicIcon /> : <span className={styles.stopSquare} />}
+      <button type="button" className={styles.mic} onClick={onClick} aria-label="Stop listening">
+        <span className={styles.stopSquare} />
       </button>
-      <span className="t-headline">{kind === 'speak' ? 'Speak' : 'Stop'}</span>
+      <span className="t-headline">Stop</span>
     </div>
   );
 }

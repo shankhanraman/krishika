@@ -69,6 +69,13 @@ describe('decide', () => {
     expect(decide('aaj mandi mein dhaan ka bhav kya hai?').kind).toBe('out_of_scope'));
   it('opens the paddy symptoms for a vague Bhojpuri question', () =>
     expect(decide('hamar dhaan mein keeda lagal ba')).toEqual({ kind: 'pick_symptom', crop: 'paddy' }));
+  it.each(['someone drank pesticide', 'I drank poison by mistake', 'keetnashak pee liya'])(
+    'always shows the poisoning card for "%s"',
+    (q) => {
+      const d = decide(q);
+      expect(d.kind === 'answer' && d.hits[0].card.id).toBe('general_poison_01');
+    },
+  );
   it('answers the brown planthopper query', () => {
     const d = decide('dhaan mein bhure keede jad ke paas hain');
     expect(d.kind === 'answer' && d.hits[0].card.id).toBe('paddy_bph_01');
