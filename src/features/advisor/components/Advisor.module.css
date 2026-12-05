@@ -1,0 +1,52 @@
+.problemRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.problemRow > div {
+  display: flex;
+  flex-direction: column;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card ul {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.notice {
+  background: var(--note);
+  border-radius: 14px;
+  padding: 12px 14px;
+  color: var(--ink);
+}
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cropTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}

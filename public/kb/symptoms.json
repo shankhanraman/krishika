@@ -1,0 +1,20 @@
+[
+  { "id": "insects_at_base", "label_en": "Insects at plant base", "label_hinglish": "Jad ke paas keede", "icon": "/icons/insect_base.svg", "crops": ["paddy"] },
+  { "id": "dead_heart", "label_en": "Dry centre shoot", "label_hinglish": "Beech ki kopal sukhi", "icon": "/icons/dead_heart.svg", "crops": ["paddy", "maize"] },
+  { "id": "folded_leaves", "label_en": "Folded leaves", "label_hinglish": "Mudi hui pattiyan", "icon": "/icons/folded_leaf.svg", "crops": ["paddy"] },
+  { "id": "leaf_spots", "label_en": "Spots on leaves", "label_hinglish": "Patti par dhabbe", "icon": "/icons/leaf_spots.svg", "crops": ["paddy", "makhana"] },
+  { "id": "stem_patches", "label_en": "Patches on stem", "label_hinglish": "Tane par dhabbe", "icon": "/icons/stem_patches.svg", "crops": ["paddy"] },
+  { "id": "leaf_tips_drying", "label_en": "Leaf tips drying", "label_hinglish": "Patti ke sire sukh rahe", "icon": "/icons/leaf_tip_dry.svg", "crops": ["paddy"] },
+  { "id": "yellow_stripes", "label_en": "Yellow powder stripes", "label_hinglish": "Peeli dhaariyan", "icon": "/icons/yellow_stripes.svg", "crops": ["wheat"] },
+  { "id": "roots_eaten", "label_en": "Plants dry from roots", "label_hinglish": "Jad se sukh rahe paudhe", "icon": "/icons/root_damage.svg", "crops": ["wheat"] },
+  { "id": "small_insects", "label_en": "Small insects on leaves", "label_hinglish": "Patti par chhote keede", "icon": "/icons/small_insects.svg", "crops": ["wheat", "makhana"] },
+  { "id": "black_ears", "label_en": "Black powder ears", "label_hinglish": "Kaali baali", "icon": "/icons/black_ear.svg", "crops": ["wheat"] },
+  { "id": "holes_in_leaves", "label_en": "Holes in leaves", "label_hinglish": "Patti mein chhed", "icon": "/icons/leaf_holes.svg", "crops": ["maize"] },
+  { "id": "holes_in_pods", "label_en": "Holes in pods", "label_hinglish": "Phali mein chhed", "icon": "/icons/pod_holes.svg", "crops": ["lentil"] },
+  { "id": "bugs_on_shoots", "label_en": "Bugs on new shoots", "label_hinglish": "Nayi tehni par keede", "icon": "/icons/shoot_bug.svg", "crops": ["litchi"] },
+  { "id": "holes_in_fruit", "label_en": "Holes in fruit", "label_hinglish": "Phal mein chhed", "icon": "/icons/fruit_hole.svg", "crops": ["litchi"] },
+  { "id": "curled_leaves", "label_en": "Curled velvety leaves", "label_hinglish": "Mudi makhmali pattiyan", "icon": "/icons/curled_leaf.svg", "crops": ["litchi"] },
+  { "id": "yellow_leaves", "label_en": "Yellow leaves", "label_hinglish": "Peeli pattiyan", "icon": "/icons/yellow_leaf.svg", "crops": ["paddy", "wheat", "maize", "lentil", "litchi", "makhana"] },
+  { "id": "wilting", "label_en": "Plant wilting", "label_hinglish": "Paudha murjha raha", "icon": "/icons/wilting.svg", "crops": ["paddy", "wheat", "maize", "lentil", "litchi", "makhana"] },
+  { "id": "poisoning", "label_en": "Pesticide poisoning", "label_hinglish": "Keetnashak zeher", "icon": "/icons/poison.svg", "crops": [] }
+]

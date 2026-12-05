@@ -1,0 +1,23 @@
+:root {
+  --bg: #f3f6f1; /* screen ground */
+  --surface: #ffffff; /* cards, inputs, tiles */
+  --ink: #16241b; /* text, icons, selected segment */
+  --ink2: #4e5d54; /* secondary text */
+  --line: #74857a; /* control borders */
+  --accent: #1f7a3f; /* primary action fill */
+  --on-accent: #ffffff; /* content on the primary action */
+  --note: #e8ede9; /* banners and notices */
+  --font: -apple-system, BlinkMacSystemFont, 'SF Pro', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1612;
+    --surface: #1b2620;
+    --ink: #eaf2ec;
+    --ink2: #a9b8ae;
+    --line: #7d8f84;
+    --accent: #1f7a3f;
+    --on-accent: #ffffff;
+    --note: #24322a;
+  }
+}

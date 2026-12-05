@@ -1,0 +1,56 @@
+.screen {
+  min-height: 100dvh;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+.textRow {
+  display: flex;
+  gap: 12px;
+}
+.input {
+  flex-grow: 1;
+  min-width: 0;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1.0625rem;
+}
+.send {
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--note);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.notice {
+  background: var(--note);
+  border-radius: 14px;
+  padding: 12px 14px;
+}

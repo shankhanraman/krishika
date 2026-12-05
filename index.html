@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Krishika: Offline Voice Crop Doctor for Bihar Farmers</title>
+    <meta
+      name="description"
+      content="Free voice assistant for Bihar farmers. Describe a paddy, wheat, maize, litchi or makhana problem in Hindi or Hinglish and get safe advice, even offline."
+    />
+    <link rel="canonical" href="https://krishika.vercel.app/" />
+    <meta name="theme-color" content="#1F7A3F" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Krishika: Offline Voice Crop Doctor for Bihar Farmers" />
+    <meta
+      property="og:description"
+      content="Speak or type a crop problem and get sourced pest and disease advice. Works offline on basic phones."
+    />
+    <meta property="og:url" content="https://krishika.vercel.app/" />
+    <meta property="og:image" content="https://krishika.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Krishika, a rice-seedling mascot, beside the words Offline Voice Crop Doctor"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Krishika: Offline Voice Crop Doctor for Bihar Farmers" />
+    <meta
+      name="twitter:description"
+      content="Speak or type a crop problem and get sourced pest and disease advice. Works offline on basic phones."
+    />
+    <meta name="twitter:image" content="https://krishika.vercel.app/og-image.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Krishika",
+        "url": "https://krishika.vercel.app/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Android, Web",
+        "inLanguage": ["en", "hi"],
+        "description": "Offline voice-first crop pest and disease advisor for farmers in Bihar.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Krishika work without internet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. After the first visit, the crop picker, typed questions and all answers work offline. Voice input needs internet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which crops does Krishika cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Paddy, wheat, maize, lentil, litchi and makhana, plus general help for yellow leaves, wilting plants and pesticide poisoning."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Krishika tell me which pesticide to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. It never invents a dose or product. It gives safe field practices and asks you to check with your KVK or the Kisan Call Centre on 1800-180-1551 before any spray."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I ask in Hindi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Speak in Hindi or type in English or Hinglish. Answers come in English or Hinglish."
+            }
+          }
+        ]
+      }
+    </script>
+    <style>
+      /* Critical CSS for the static section, so it renders before the app's stylesheet. */
+      body {
+        margin: 0;
+        background: #f3f6f1;
+        color: #16241b;
+        font-family: -apple-system, BlinkMacSystemFont, 'SF Pro', system-ui, sans-serif;
+      }
+      .about {
+        max-width: 480px;
+        margin: 0 auto;
+        padding: 24px 20px 40px;
+        border-top: 1px solid #74857a;
+        line-height: 1.5;
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .about #about-title {
+        font-size: 1.25rem;
+        line-height: 1.5625rem;
+        margin: 0 0 8px;
+      }
+      .about h2 {
+        font-size: 1.0625rem;
+        margin: 20px 0 6px;
+      }
+      .about p,
+      .about li,
+      .about dd {
+        font-size: 0.9375rem;
+        color: #4e5d54;
+      }
+      .about dt {
+        font-weight: 600;
+        margin-top: 10px;
+      }
+      .about dd {
+        margin: 2px 0 0;
+      }
+      .about a {
+        color: #16241b;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #0f1612;
+          color: #eaf2ec;
+        }
+        .about {
+          border-color: #7d8f84;
+        }
+        .about p,
+        .about li,
+        .about dd {
+          color: #a9b8ae;
+        }
+        .about a {
+          color: #eaf2ec;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1 class="visually-hidden">Krishika: offline voice crop doctor for Bihar farmers</h1>
+      <div id="root"></div>
+      <section class="about" aria-labelledby="about-title">
+        <h2 id="about-title">About Krishika</h2>
+        <p>
+          Krishika is a free Hindi voice assistant for Bihar farmers. Speak or type a crop problem in Hindi, Hinglish or
+          English, or tap your crop and what you see. Krishika gives pest advisory and crop disease help from official
+          sources, even offline on a basic phone.
+        </p>
+        <h2>Crops and problems covered</h2>
+        <ul>
+          <li>Paddy: brown planthopper, stem borer, leaf folder, blast, sheath blight, bacterial leaf blight</li>
+          <li>Wheat: yellow rust, termite, aphid, loose smut</li>
+          <li>Maize: fall armyworm, stem borer</li>
+          <li>Lentil: wilt, pod borer</li>
+          <li>Litchi: stink bug, fruit borer, mite</li>
+          <li>Makhana: aphid, leaf blight</li>
+          <li>Any crop: yellow leaves, wilting plants, pesticide poisoning</li>
+        </ul>
+        <h2>Questions</h2>
+        <dl>
+          <dt>Does Krishika work without internet?</dt>
+          <dd>
+            Yes. After the first visit, the crop picker, typed questions and all answers work offline. Voice input needs
+            internet.
+          </dd>
+          <dt>Which crops does Krishika cover?</dt>
+          <dd>
+            Paddy, wheat, maize, lentil, litchi and makhana, plus general help for yellow leaves, wilting plants and
+            pesticide poisoning.
+          </dd>
+          <dt>Does Krishika tell me which pesticide to use?</dt>
+          <dd>
+            No. It never invents a dose or product. It gives safe field practices and asks you to check with your KVK or
+            the Kisan Call Centre on 1800-180-1551 before any spray.
+          </dd>
+          <dt>Can I ask in Hindi?</dt>
+          <dd>Yes. Speak in Hindi or type in English or Hinglish. Answers come in English or Hinglish.</dd>
+        </dl>
+      </section>
+    </main>
+    <footer class="about">
+      <p>
+        Free to use. Kisan Call Centre: <a href="tel:18001801551">1800-180-1551</a>. Bharat-VISTAAR:
+        <a href="tel:155261">155261</a>. Advice is paraphrased from PPQS, ICAR-NRC Litchi and ICAR sources and is not
+        yet checked by an expert.
+      </p>
+    </footer>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,97 @@
+@import './variables.css';
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+/* Headings get focus on each view change for screen readers; no ring for that. */
+h2[tabindex='-1']:focus {
+  outline: none;
+}
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+}
+input::placeholder {
+  color: var(--ink2);
+}
+
+/* Type scale (Apple HIG sizes, in rem so the phone's text size setting applies) */
+.t-large {
+  font-size: 2.125rem;
+  line-height: 2.5625rem;
+  font-weight: 700;
+}
+.t-title1 {
+  font-size: 1.75rem;
+  line-height: 2.125rem;
+  font-weight: 700;
+}
+.t-title3 {
+  font-size: 1.25rem;
+  line-height: 1.5625rem;
+  font-weight: 600;
+}
+.t-headline {
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  font-weight: 600;
+}
+.t-body {
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  font-weight: 400;
+}
+.t-subhead {
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+}
+.t-footnote {
+  font-size: 0.8125rem;
+  line-height: 1.125rem;
+}
+.semibold {
+  font-weight: 600;
+}
+.regular {
+  font-weight: 400;
+}
+.muted {
+  color: var(--ink2);
+}
+.center {
+  text-align: center;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

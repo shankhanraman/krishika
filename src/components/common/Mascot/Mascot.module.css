@@ -1,0 +1,78 @@
+.mascot {
+  flex-shrink: 0;
+  overflow: visible;
+}
+.bob {
+  animation: bob 2.6s ease-in-out 2;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.ring,
+.ring2 {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+.ring2 {
+  animation-delay: 0.3s;
+}
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(0.96);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.dot {
+  animation: fade 1.2s ease-in-out infinite;
+}
+.dot:nth-of-type(2) {
+  animation-delay: 0.2s;
+}
+.dot:nth-of-type(3) {
+  animation-delay: 0.4s;
+}
+@keyframes fade {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.talk {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: talk 0.35s ease-in-out infinite alternate;
+}
+@keyframes talk {
+  from {
+    transform: scaleY(0.4);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bob,
+  .ring,
+  .ring2,
+  .dot,
+  .talk {
+    animation: none;
+  }
+}
